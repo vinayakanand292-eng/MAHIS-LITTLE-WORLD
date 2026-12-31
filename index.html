@@ -1,1 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffe5f0">
+<title>Mahi's Little World 💗</title>
+<style>
+:root{
+ --pink:#ff70a6;--purple:#a78bfa;--ink:#563b58;
+ --bg:#fff2f7;--card:#ffffffed;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;color:var(--ink);
+ background:linear-gradient(135deg,#fff0f6,#f0eaff,#ffe8f0);
+ min-height:100vh;overflow-x:hidden
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px)}
+header{
+ position:sticky;top:0;z-index:10;padding:12px;
+ background:#ffffffdf;backdrop-filter:blur(15px);
+ box-shadow:0 4px 20px #b8799920
+}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-weight:900;color:#e45494}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button,.secondary{
+ background:#ffe3ef;color:#a34476;padding:9px 13px;
+ border-radius:20px;border:0;font-size:13px
+}
+main{max-width:950px;margin:auto;padding:18px}
+.page{display:none;animation:fade .35s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{
+ background:var(--card);border:1px solid white;
+ border-radius:23px;padding:22px;margin:15px 0;
+ box-shadow:0 10px 35px #b77c9b20
+}
+.hero{min-height:67vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+h1{font-size:clamp(36px,9vw,65px);margin:12px 0}
+h2{color:#c14d88}
+.gradient{background:linear-gradient(90deg,#ed579a,#9474e8);color:transparent;background-clip:text}
+p{line-height:1.65}
+.muted{color:#987d91}
+.big{font-size:48px;text-align:center;margin:15px}
+.primary{
+ background:linear-gradient(110deg,#ff70a8,#b18aff);
+ color:white;padding:13px 20px;border:0;border-radius:28px;
+ margin:5px;font-weight:bold;box-shadow:0 5px 16px #e98ab544
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+.tile{
+ background:white;border:1px solid #f7d6e5;border-radius:18px;
+ padding:18px 10px;text-align:center;cursor:pointer;
+ box-shadow:0 5px 15px #d88bb51a
+}
+.tile span{font-size:30px;display:block;margin-bottom:8px}
+input,textarea{
+ width:100%;padding:13px;border-radius:13px;
+ border:1px solid #edc9dc;background:white;color:var(--ink);margin:8px 0
+}
+textarea{min-height:110px;resize:vertical}
+.result{background:#fff0f6;border-radius:15px;padding:15px;margin:12px 0;line-height:1.6;overflow-wrap:anywhere}
+.center{text-align:center}
+.small{font-size:12px;color:#987d91}
+.photoBox{background:white;border-radius:15px;padding:8px}
+.photo{width:100%;height:155px;object-fit:cover;border-radius:12px}
+footer{text-align:center;padding:30px;color:#a77e97}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:rise 6s linear forwards;z-index:0}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+#celebration{
+ position:fixed;inset:0;background:#24152eef;color:white;z-index:30;
+ display:none;align-items:center;justify-content:center;text-align:center;padding:20px
+}
+#fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.celebrateContent{position:relative;z-index:2}
+.close{background:white;color:#a34476;padding:12px 20px;border:0;border-radius:25px}
+.ttt button{height:75px;font-size:30px}
+hr{border:0;border-top:1px solid #f4d9e6;margin:18px 0}
+@media(max-width:600px){
+ header{padding:10px}nav{width:100%}nav button{flex:1}
+ main{padding:10px}.card{padding:16px}
+}
+</style>
+</head>
+<body>
 
+<header>
+ <div class="head">
+  <div class="logo">🎀 MAHI'S LITTLE WORLD</div>
+  <nav>
+   <button onclick="go('home')">Home</button>
+   <button onclick="go('games')">Games</button>
+   <button onclick="go('gifts')">Gifts</button>
+   <button onclick="go('memories')">Memories</button>
+   <button onclick="go('more')">More</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="big">🌷💗🦋</div>
+  <p class="gradient"><b>A LITTLE WORLD FULL OF LITTLE SURPRISES</b></p>
+  <h1 class="gradient">Hey Mahi!</h1>
+  <h2>Welcome to your little world ✨</h2>
+  <p class="muted">A place for games, smiles, memories and surprises.</p>
+  <button class="primary" onclick="go('welcome')">Enter My World 💗</button>
+ </div>
+ <div class="card">
+  <h2 class="center">Explore your world 🌸</h2>
+  <div class="grid">
+   <div class="tile" onclick="go('questions')"><span>💬</span>Questions</div>
+   <div class="tile" onclick="go('games')"><span>🎮</span>Games</div>
+   <div class="tile" onclick="go('gifts')"><span>🎁</span>Surprises</div>
+   <div class="tile" onclick="go('memories')"><span>📸</span>Memories</div>
+   <div class="tile" onclick="go('letter')"><span>💌</span>Letter</div>
+   <div class="tile" onclick="go('mood')"><span>🌈</span>Mood corner</div>
+  </div>
+ </div>
+</section>
+
+<section id="welcome" class="page">
+ <div class="card center">
+  <div class="big">🦋🌷</div>
+  <h1 class="gradient">A little surprise for you</h1>
+  <p>Explore every corner. There are little games, gifts, notes and happy moments waiting here.</p>
+  <button class="primary" onclick="go('questions')">Let's Explore 💗</button>
+ </div>
+</section>
+
+<section id="questions" class="page">
+ <div class="card center">
+  <h2>💬 Little Questions</h2>
+  <p id="question"></p>
+  <div id="questionOptions"></div>
+  <div class="result" id="questionResult">Choose an answer 🌸</div>
+  <button class="primary" onclick="nextQuestion()">Next Question ➜</button>
+ </div>
+</section>
+
+<section id="yesno" class="page">
+ <div class="card center">
+  <h2>💗 A Little Yes or No</h2>
+  <p id="ynQuestion"></p>
+  <button class="primary" onclick="answerYN('Yes')">YES 💗</button>
+  <button class="secondary" onclick="answerYN('No')">NO 🙈</button>
+  <div class="result" id="ynResult">Your answer is completely yours!</div>
+  <button class="secondary" onclick="nextYN()">Next question</button>
+ </div>
+</section>
+
+<section id="thisthat" class="page">
+ <div class="card center">
+  <h2>This or That? 💕</h2>
+  <p>Which one would you choose?</p>
+  <button class="primary" id="choiceA" onclick="chooseThis(0)"></button>
+  <button class="primary" id="choiceB" onclick="chooseThis(1)"></button>
+  <div class="result" id="choiceResult">Make your choice!</div>
+  <button class="secondary" onclick="nextThis()">Next ➜</button>
+ </div>
+</section>
+
+<section id="games" class="page">
+ <div class="card">
+  <h2>🎮 Mini Game Zone</h2>
+  <div class="grid">
+   <div class="tile" onclick="go('rps')"><span>✊</span>Rock Paper Scissors</div>
+   <div class="tile" onclick="go('guess')"><span>🔢</span>Number Guess</div>
+   <div class="tile" onclick="go('quiz')"><span>🧩</span>Emoji Quiz</div>
+   <div class="tile" onclick="go('memorygame')"><span>🧠</span>Memory Match</div>
+   <div class="tile" onclick="go('riddles')"><span>🤔</span>Riddles</div>
+   <div class="tile" onclick="go('tictactoe')"><span>⭕</span>Tic Tac Toe</div>
+   <div class="tile" onclick="go('wheel')"><span>🎡</span>Spin Wheel</div>
+  </div>
+ </div>
+</section>
+
+<section id="rps" class="page">
+ <div class="card center">
+  <h2>Rock Paper Scissors</h2>
+  <p>Choose your move!</p>
+  <button class="primary" onclick="playRPS('Rock')">✊ Rock</button>
+  <button class="primary" onclick="playRPS('Paper')">✋ Paper</button>
+  <button class="primary" onclick="playRPS('Scissors')">✌️ Scissors</button>
+  <div class="result" id="rpsResult">Let's play!</div>
+ </div>
+</section>
+
+<section id="guess" class="page">
+ <div class="card center">
+  <h2>🔢 Guess the Number</h2>
+  <p>Guess a number between 1 and 20.</p>
+  <input id="guessInput" type="number" min="1" max="20" placeholder="Your guess">
+  <button class="primary" onclick="checkGuess()">Check</button>
+  <button class="secondary" onclick="resetGuess()">New number</button>
+  <div class="result" id="guessResult">Let's see how lucky you are!</div>
+ </div>
+</section>
+
+<section id="quiz" class="page">
+ <div class="card center">
+  <h2>Emoji Quiz 🧩</h2>
+  <div class="big" id="emojiQuestion">🌧️🎵</div>
+  <input id="emojiAnswer" placeholder="Your answer">
+  <button class="primary" onclick="checkEmoji()">Submit</button>
+  <button class="secondary" onclick="nextEmoji()">Next</button>
+  <div class="result" id="emojiResult">Think carefully!</div>
+ </div>
+</section>
+
+<section id="memorygame" class="page">
+ <div class="card center">
+  <h2>🧠 Memory Match</h2>
+  <p>Find all six matching pairs.</p>
+  <div class="grid" id="memoryGrid"></div>
+  <div class="result" id="memoryResult">Find the matching emojis!</div>
+  <button class="secondary" onclick="initMemory()">Restart</button>
+ </div>
+</section>
+
+<section id="riddles" class="page">
+ <div class="card center">
+  <h2>🧩 Riddle Time</h2>
+  <p id="riddleText"></p>
+  <button class="primary" onclick="showRiddleAnswer()">Reveal answer</button>
+  <button class="secondary" onclick="nextRiddle()">Next riddle</button>
+  <div class="result" id="riddleAnswer">Think about it!</div>
+ </div>
+</section>
+
+<section id="tictactoe" class="page">
+ <div class="card center">
+  <h2>⭕ Tic Tac Toe</h2>
+  <p>You are X. Computer is O.</p>
+  <div id="tttGrid" class="grid ttt" style="max-width:350px;margin:auto"></div>
+  <div class="result" id="tttResult">Your turn!</div>
+  <button class="secondary" onclick="resetTTT()">Restart</button>
+ </div>
+</section>
+
+<section id="wheel" class="page">
+ <div class="card center">
+  <h2>🎡 Happiness Wheel</h2>
+  <div class="big" id="wheelEmoji">🎡</div>
+  <button class="primary" onclick="spinWheel()">SPIN!</button>
+  <div class="result" id="wheelResult">Let's see what comes up!</div>
+ </div>
+</section>
+
+<section id="gifts" class="page">
+ <div class="card center">
+  <h2>🎁 Mystery Gift Room</h2>
+  <p>Three little surprises are waiting.</p>
+  <div class="grid">
+   <div class="tile" onclick="openGift(0)"><span>🎁</span>Gift One</div>
+   <div class="tile" onclick="openGift(1)"><span>🎀</span>Gift Two</div>
+   <div class="tile" onclick="openGift(2)"><span>💝</span>Gift Three</div>
+  </div>
+  <div class="result" id="giftResult">Choose a gift!</div>
+ </div>
+</section>
+
+<section id="teddy" class="page">
+ <div class="card center">
+  <div class="big" onclick="teddyTalk()">🧸</div>
+  <h2>Teddy's Little Corner</h2>
+  <button class="primary" onclick="teddyTalk()">Talk to Teddy 💗</button>
+  <div class="result" id="teddyResult">Hello Mahi! 🌷</div>
+ </div>
+</section>
+
+<section id="mood" class="page">
+ <div class="card center">
+  <h2>🌈 How are you feeling?</h2>
+  <div class="grid">
+   <button class="secondary" onclick="setMood('happy')">😊 Happy</button>
+   <button class="secondary" onclick="setMood('tired')">😴 Tired</button>
+   <button class="secondary" onclick="setMood('sad')">🥺 Sad</button>
+   <button class="secondary" onclick="setMood('excited')">🤩 Excited</button>
+  </div>
+  <div class="result" id="moodResult">Every mood deserves kindness. 💗</div>
+ </div>
+</section>
+
+<section id="letter" class="page">
+ <div class="card">
+  <h2>💌 A Little Letter</h2>
+  <p>
+   Hey Mahi!<br><br>
+   I made this little world as a New Year surprise.
+   It's a collection of small things that I hope can
+   bring a smile to your face.<br><br>
+   Explore the games, open the gifts, add your memories
+   and make this little corner your own.<br><br>
+   Wishing you a year full of happiness, good moments,
+   new adventures and lots of reasons to smile.<br><br>
+   Happy New Year 2027! 🎀
+  </p>
+  <p style="text-align:right">From someone who wanted to make you smile 💗</p>
+ </div>
+</section>
+
+<section id="compliments" class="page">
+ <div class="card center">
+  <h2>💗 A Little Compliment</h2>
+  <p id="compliment">You make ordinary moments feel special.</p>
+  <button class="primary" onclick="newCompliment()">Another one ✨</button>
+ </div>
+</section>
+
+<section id="reasons" class="page">
+ <div class="card">
+  <h2>🌷 25 Little Reasons to Smile</h2>
+  <div id="reasonsList"></div>
+ </div>
+</section>
+
+<section id="openwhen" class="page">
+ <div class="card">
+  <h2>💌 Open When...</h2>
+  <div class="grid" id="openWhenGrid"></div>
+  <div class="result" id="openWhenResult">Choose a little envelope.</div>
+ </div>
+</section>
+
+<section id="secret" class="page">
+ <div class="card center">
+  <h2>🔐 Secret Corner</h2>
+  <p>Enter the secret code.</p>
+  <input id="secretCode" placeholder="Enter code">
+  <button class="primary" onclick="unlockSecret()">Unlock 💝</button>
+  <div class="result" id="secretResult">A little surprise is waiting.</div>
+  <p class="small">Hint: The year of this surprise.</p>
+ </div>
+</section>
+
+<section id="memories" class="page">
+ <div class="card">
+  <h2>📸 Memory Gallery</h2>
+  <p>Add photos to this browser's gallery.</p>
+  <input type="file" id="photoInput" accept="image/*" multiple>
+  <div class="grid" id="photoGallery"></div>
+  <p class="small">Photos are stored in this browser on this device. They are not shared online.</p>
+ </div>
+ <div class="card">
+  <h2>📔 Little Diary</h2>
+  <textarea id="diaryText" placeholder="Write a memory or a little note..."></textarea>
+  <button class="primary" onclick="saveDiary()">Save Note</button>
+  <div id="diaryList"></div>
+  <p class="small">Notes are stored locally in this browser.</p>
+ </div>
+</section>
+
+<section id="music" class="page">
+ <div class="card center">
+  <h2>🎵 Music Corner</h2>
+  <p>Select an audio file from your device.</p>
+  <input type="file" id="musicInput" accept="audio/*">
+  <audio id="audioPlayer" controls style="width:100%"></audio>
+  <p class="small">Audio is played from your selected local file.</p>
+ </div>
+</section>
+
+<section id="newyear" class="page">
+ <div class="card center">
+  <div class="big">🎆🎉✨</div>
+  <h1 class="gradient">Happy New Year 2027!</h1>
+  <p>A new year, new memories, new adventures and countless little reasons to smile.</p>
+  <button class="primary" onclick="celebrate()">Start Celebration 🎆</button>
+ </div>
+</section>
+
+<section id="more" class="page">
+ <div class="card">
+  <h2>✨ More Little Things</h2>
+  <div class="grid">
+   <div class="tile" onclick="go('yesno')"><span>💗</span>Yes or No</div>
+   <div class="tile" onclick="go('thisthat')"><span>⚖️</span>This or That</div>
+   <div class="tile" onclick="go('teddy')"><span>🧸</span>Teddy</div>
+   <div class="tile" onclick="go('mood')"><span>🌈</span>Mood</div>
+   <div class="tile" onclick="go('letter')"><span>💌</span>Letter</div>
+   <div class="tile" onclick="go('compliments')"><span>💗</span>Compliments</div>
+   <div class="tile" onclick="go('reasons')"><span>🌷</span>25 Reasons</div>
+   <div class="tile" onclick="go('openwhen')"><span>✉️</span>Open When</div>
+   <div class="tile" onclick="go('secret')"><span>🔐</span>Secret</div>
+   <div class="tile" onclick="go('music')"><span>🎵</span>Music</div>
+   <div class="tile" onclick="go('newyear')"><span>🎆</span>New Year</div>
+   <div class="tile" onclick="go('final')"><span>🦋</span>Final Surprise</div>
+  </div>
+ </div>
+</section>
+
+<section id="final" class="page">
+ <div class="card center">
+  <div class="big">💗🌷🦋</div>
+  <h1 class="gradient">That's Your Little World!</h1>
+  <p>Hope you found something here that made you smile.</p>
+  <p>Keep exploring and finding happiness in little things.</p>
+  <button class="primary" onclick="go('home')">Visit Again 🏡</button>
+ </div>
+</section>
+
+</main>
+
+<div id="celebration">
+ <canvas id="fireworks"></canvas>
+ <div class="celebrateContent">
+  <div class="big">🎆🎇🎆</div>
+  <h1 class="gradient" style="color:#ffd3ea">HAPPY NEW YEAR!</h1>
+  <h2 style="color:white">WELCOME 2027, MAHI! 💗</h2>
+  <p>May this year bring you happiness, laughter and beautiful memories.</p>
+  <button class="close" onclick="closeCelebration()">Back to my world</button>
+ </div>
+</div>
+
+<footer>Made with care 💗 | Mahi's Little World 2027</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+function go(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='memorygame')initMemory();
+ if(id==='tictactoe')drawTTT();
+ if(id==='riddles')showRiddle();
+ if(id==='memories')loadPhotos();
+}
+
+// Floating decorations
+setInterval(()=>{
+ const h=document.createElement('div');
+ h.className='heart';
+ h.textContent=['💗','💕','🌸','✨','🦋'][Math.floor(Math.random()*5)];
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(15+Math.random()*20)+'px';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},1100);
+
+// Questions
+const questions=[
+ ['What makes a day special?',['Little happy moments 🌷','A big surprise 🎁','Good company 💗']],
+ ['Choose a perfect weekend!',['Movie and snacks 🍿','A little adventure 🌍','Relaxing at home ☁️']],
+ ['Which superpower would you choose?',['Teleportation ✨','Read minds 🧠','Stop time ⏳']],
+ ['What would you collect?',['Books 📚','Memories 📸','Cute things 🎀']],
+ ['Pick a dream destination!',['Mountains 🏔️','Beach 🏖️','A beautiful city 🌃']]
+];
+let qi=0;
+function renderQuestion(){
+ $('question').textContent=questions[qi][0];
+ $('questionOptions').innerHTML='';
+ questions[qi][1].forEach(a=>{
+  const b=document.createElement('button');
+  b.className='secondary';b.textContent=a;
+  b.onclick=()=>{$('questionResult').textContent='Lovely choice! '+a};
+  $('questionOptions').appendChild(b);
+ });
+ $('questionResult').textContent='Choose your answer 🌸';
+}
+function nextQuestion(){qi=(qi+1)%questions.length;renderQuestion()}
+renderQuestion();
+
+// Yes or No
+const yn=[
+ 'Do you like cute surprises?','Would you choose a beach holiday?',
+ 'Do you enjoy rainy days?','Is music part of your daily life?',
+ 'Would you like to explore a new place?'
+];
+let yi=0;
+function renderYN(){$('ynQuestion').textContent=yn[yi];$('ynResult').textContent='Your answer is completely yours!'}
+function answerYN(a){$('ynResult').textContent='You chose '+a+' 💗'}
+function nextYN(){yi=(yi+1)%yn.length;renderYN()}
+renderYN();
+
+// This or That
+const choices=[
+ ['Sunrise 🌅','Sunset 🌇'],['Chocolate 🍫','Ice cream 🍦'],
+ ['Rain 🌧️','Snow ❄️'],['Cats 🐱','Dogs 🐶'],
+ ['Movies 🎬','Music 🎵'],['Pink 🎀','Purple 💜']
+];
+let ci=0;
+function renderThis(){$('choiceA').textContent=choices[ci][0];$('choiceB').textContent=choices[ci][1];$('choiceResult').textContent='Make your choice!'}
+function chooseThis(n){$('choiceResult').textContent='Your choice: '+choices[ci][n]+' 💗'}
+function nextThis(){ci=(ci+1)%choices.length;renderThis()}
+renderThis();
+
+// RPS
+function playRPS(user){
+ const options=['Rock','Paper','Scissors'];
+ const cpu=options[Math.floor(Math.random()*3)];
+ const win=(user==='Rock'&&cpu==='Scissors')||(user==='Paper'&&cpu==='Rock')||(user==='Scissors'&&cpu==='Paper');
+ $('rpsResult').textContent='You: '+user+' | Computer: '+cpu+' — '+(user===cpu?'Tie!':win?'You win! 🎉':'Computer wins! Try again!');
+}
+
+// Number game
+let secretNumber=Math.floor(Math.random()*20)+1,guessCount=0;
+function checkGuess(){
+ const n=Number($('guessInput').value);
+ if(!Number.isInteger(n)||n<1||n>20){$('guessResult').textContent='Enter a number from 1 to 20.';return}
+ guessCount++;
+ $('guessResult').textContent=n===secretNumber?'Correct! You got it in '+guessCount+' tries! 🎉':n<secretNumber?'Too low! Try bigger.':'Too high! Try smaller.';
+}
+function resetGuess(){secretNumber=Math.floor(Math.random()*20)+1;guessCount=0;$('guessInput').value='';$('guessResult').textContent='New number selected!'}
+
+// Emoji quiz
+const emojis=[['🌧️🎵','Rain song'],['🐱👑','Cat queen'],['🌞🌻','Sunflower'],['🍫❤️','Chocolate love'],['🌙✨','Starry night'],['🎂🎉','Birthday party']];
+let ei=0;
+function nextEmoji(){ei=(ei+1)%emojis.length;$('emojiQuestion').textContent=emojis[ei][0];$('emojiAnswer').value='';$('emojiResult').textContent='What does it mean?'}
+function checkEmoji(){
+ const a=$('emojiAnswer').value.trim().toLowerCase();
+ $('emojiResult').textContent=!a?'Write an answer first!':a===emojis[ei][1].toLowerCase()?'Correct! 🎉':'Nice try! Answer: '+emojis[ei][1];
+}
+
+// Memory match
+let firstCard=null,lock=false,matches=0;
+function initMemory(){
+ const symbols=['🌸','🦋','🎀','🍓','🌈','⭐'];
+ const cards=[...symbols,...symbols];
+ for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}
+ firstCard=null;lock=false;matches=0;$('memoryGrid').innerHTML='';$('memoryResult').textContent='Find all six pairs!';
+ cards.forEach(v=>{
+  const b=document.createElement('button');b.className='tile';b.textContent='❔';b.style.fontSize='27px';
+  b.onclick=()=>{
+   if(lock||b.dataset.done||b===firstCard)return;
+   b.textContent=v;
+   if(!firstCard){firstCard=b;firstCard.dataset.value=v;return}
+   if(firstCard.dataset.value===v){
+    b.dataset.done='1';firstCard.dataset.done='1';firstCard=null;matches++;
+    if(matches===6)$('memoryResult').textContent='You found every pair! 🥳';
+   }else{
+    lock=true;const old=firstCard;firstCard=null;
+    setTimeout(()=>{b.textContent='❔';old.textContent='❔';lock=false},750);
+   }
+  };
+  $('memoryGrid').appendChild(b);
+ });
+}
+initMemory();
+
+// Riddles
+const riddles=[
+ ['What has hands but cannot clap?','A clock.'],
+ ['What gets wetter as it dries?','A towel.'],
+ ['What has keys but cannot open locks?','A piano.'],
+ ['What goes up but never comes down?','Your age.'],
+ ['What has a neck but no head?','A bottle.']
+];
+let ri=0;
+function showRiddle(){$('riddleText').textContent=riddles[ri][0];$('riddleAnswer').textContent='Think about it!'}
+function showRiddleAnswer(){$('riddleAnswer').textContent=riddles[ri][1]}
+function nextRiddle(){ri=(ri+1)%riddles.length;showRiddle()}
+
+// Tic Tac Toe
+let board=Array(9).fill(''),gameOver=false;
+const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function winner(b,p){return lines.some(l=>l.every(i=>b[i]===p))}
+function drawTTT(){
+ $('tttGrid').innerHTML='';
+ board.forEach((v,i)=>{
+  const b=document.createElement('button');b.className='tile';b.textContent=v||'·';b.disabled=!!v||gameOver;
+  b.onclick=()=>tttMove(i);$('tttGrid').appendChild(b);
+ });
+}
+function tttMove(i){
+ if(board[i]||gameOver)return;
+ board[i]='X';
+ if(winner(board,'X')){gameOver=true;$('tttResult').textContent='You win! 🎉';drawTTT();return}
+ if(board.every(Boolean)){gameOver=true;$('tttResult').textContent='Draw!';drawTTT();return}
+ const empty=board.map((v,i)=>v?null:i).filter(v=>v!==null);
+ board[empty[Math.floor(Math.random()*empty.length)]]='O';
+ if(winner(board,'O')){gameOver=true;$('tttResult').textContent='Computer wins! Try again.'}
+ else if(board.every(Boolean)){gameOver=true;$('tttResult').textContent='Draw!'}
+ drawTTT();
+}
+function resetTTT(){board=Array(9).fill('');gameOver=false;$('tttResult').textContent='Your turn!';drawTTT()}
+drawTTT();
+
+// Wheel
+const wheelItems=['A little happy dance 💃','A peaceful day ☁️','A sweet surprise 🎁','A new adventure 🌍','A lovely memory 📸','A reason to smile 🌷'];
+function spinWheel(){
+ $('wheelEmoji').textContent='✨🎡✨';
+ $('wheelResult').textContent='Spinning...';
+ setTimeout(()=>{
+  $('wheelEmoji').textContent='🎡';
+  $('wheelResult').textContent=wheelItems[Math.floor(Math.random()*wheelItems.length)];
+ },900);
+}
+
+// Gifts
+const gifts=[
+ '🎀 A reminder: you deserve kindness, happiness and good things.',
+ '🌷 May you always find little reasons to smile.',
+ '✨ Your next year is full of possibilities. Take it one beautiful day at a time.'
+];
+function openGift(i){$('giftResult').textContent=gifts[i]}
+
+// Teddy
+const teddyMessages=[
+ 'You are doing better than you think! 🧸',
+ 'Take a little break. You deserve it. 🌸',
+ 'One small smile can brighten a whole day. 💗',
+ 'You do not need to be perfect to be wonderful. ✨',
+ 'A tiny teddy-sized dose of happiness! 🧸'
+];
+function teddyTalk(){$('teddyResult').textContent=teddyMessages[Math.floor(Math.random()*teddyMessages.length)]}
+
+// Mood
+const moods={
+ happy:'That is lovely! Keep enjoying the little moments. 🌷',
+ tired:'Take a gentle break and rest a little. ☁️',
+ sad:'It is okay to have a difficult day. Be kind to yourself. 💗',
+ excited:'Yay! Hope something wonderful happens today! 🎉'
+};
+function setMood(m){$('moodResult').textContent=moods[m]}
+
+// Compliments
+const compliments=[
+ 'You make ordinary moments feel special. 🌷',
+ 'Your smile deserves a thousand happy moments. 💗',
+ 'You have your own way of making things brighter. ✨',
+ 'Never forget that you are appreciated.',
+ 'The world needs more kindness like yours. 🦋',
+ 'You deserve good days and peaceful nights.'
+];
+function newCompliment(){$('compliment').textContent=compliments[Math.floor(Math.random()*compliments.length)]}
+
+// 25 reasons
+const reasons=[
+'A new song to discover 🎵','A favourite snack 🍓','A beautiful sunrise 🌅',
+'A funny memory 😂','A kind message 💌','A cosy rainy day 🌧️',
+'A good book 📚','A peaceful evening 🌙','A new place to explore 🌍',
+'A little achievement 🏆','A cute animal 🐱','A favourite movie 🎬',
+'A warm cup of something ☕','A lovely flower 🌷','A fresh start ✨',
+'A funny conversation 💬','A colourful sky 🌈','A day with no rush ☁️',
+'A new hobby 🎨','A surprise gift 🎁','A favourite photograph 📸',
+'A dance to your favourite song 💃','A happy memory 💗',
+'A little time for yourself 🌸','A brand-new year 🎉'
+];
+$('reasonsList').innerHTML=reasons.map((r,i)=>'<div class="result">'+(i+1)+'. '+r+'</div>').join('');
+
+// Open when
+const envelopes=[
+ ['you feel sad','A difficult moment does not define your whole day. Be gentle with yourself. 💗'],
+ ['you need a laugh','Remember that life has plenty of silly little moments. Find one today! 😂'],
+ ['you feel tired','Rest is allowed. You do not have to do everything at once. ☁️'],
+ ['you feel excited','Enjoy it fully! Some moments deserve all your happiness. 🎉'],
+ ['you need encouragement','You can take things one step at a time. Keep going at your own pace. 🌷']
+];
+$('openWhenGrid').innerHTML=envelopes.map((e,i)=>'<button class="secondary" onclick="openEnvelope('+i+')">Open when '+e[0]+' ✉️</button>').join('');
+function openEnvelope(i){$('openWhenResult').textContent=envelopes[i][1]}
+
+// Secret code
+function unlockSecret(){
+ $('secretResult').textContent=$('secretCode').value.trim()==='2027'?
+ 'Unlocked! 🎉 May 2027 be full of beautiful little surprises for you, Mahi! 💗':
+ 'Not quite! Try the hint again.';
+}
+
+// Diary
+function getNotes(){try{return JSON.parse(localStorage.getItem('mahiNotes')||'[]')}catch(e){return []}}
+function renderDiary(){
+ $('diaryList').innerHTML='';
+ getNotes().forEach((note,i)=>{
+  const d=document.createElement('div');d.className='result';
+  const p=document.createElement('p');p.textContent=note.text;
+  const small=document.createElement('div');small.className='small';small.textContent=note.date;
+  const del=document.createElement('button');del.className='secondary';del.textContent='Delete';
+  del.onclick=()=>{const a=getNotes();a.splice(i,1);localStorage.setItem('mahiNotes',JSON.stringify(a));renderDiary()};
+  d.append(p,small,del);$('diaryList').appendChild(d);
+ });
+}
+function saveDiary(){
+ const text=$('diaryText').value.trim();
+ if(!text){alert('Write a note first!');return}
+ const notes=getNotes();notes.unshift({text,date:new Date().toLocaleString()});
+ try{localStorage.setItem('mahiNotes',JSON.stringify(notes));$('diaryText').value='';renderDiary()}
+ catch(e){alert('Browser storage is full. Delete an old note and try again.')}
+}
+renderDiary();
+
+// Persistent photo gallery using IndexedDB
+let db;
+function openPhotoDB(){
+ return new Promise((resolve,reject)=>{
+  if(!('indexedDB' in window)){reject(new Error('IndexedDB unavailable'));return}
+  const req=indexedDB.open('MahiLittleWorldDB',1);
+  req.onupgradeneeded=()=>{
+   const d=req.result;
+   if(!d.objectStoreNames.contains('photos'))d.createObjectStore('photos',{keyPath:'id',autoIncrement:true});
+  };
+  req.onsuccess=()=>{db=req.result;resolve(db)};
+  req.onerror=()=>reject(req.error);
+ });
+}
+async function addPhoto(file){
+ const d=await openPhotoDB();
+ return new Promise((resolve,reject)=>{
+  const tx=d.transaction('photos','readwrite');
+  tx.objectStore('photos').add({name:file.name,blob:file,created:Date.now()});
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+ });
+}
+async function loadPhotos(){
+ try{
+  const d=await openPhotoDB();
+  const items=await new Promise((resolve,reject)=>{
+   const tx=d.transaction('photos','readonly');
+   const req=tx.objectStore('photos').getAll();
+   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+  });
+  $('photoGallery').innerHTML='';
+  items.forEach(item=>{
+   const box=document.createElement('div');box.className='photoBox';
+   const img=document.createElement('img');img.className='photo';
+   img.src=URL.createObjectURL(item.blob);
+   const name=document.createElement('p');name.className='small';name.textContent=item.name;
+   const del=document.createElement('button');del.className='secondary';del.textContent='Delete';
+   del.onclick=async()=>{
+    const tx=db.transaction('photos','readwrite');tx.objectStore('photos').delete(item.id);
+    tx.oncomplete=loadPhotos;
+   };
+   box.append(img,name,del);$('photoGallery').appendChild(box);
+  });
+ }catch(e){$('photoGallery').textContent='Could not load gallery in this browser.'}
+}
+$('photoInput').addEventListener('change',async e=>{
+ const files=Array.from(e.target.files||[]);
+ for(const file of files){
+  if(!file.type.startsWith('image/'))continue;
+  try{await addPhoto(file)}catch(err){alert('Could not save '+file.name)}
+ }
+ e.target.value='';loadPhotos();
+});
+
+// Music player
+let currentAudioURL=null;
+$('musicInput').addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(currentAudioURL)URL.revokeObjectURL(currentAudioURL);
+ currentAudioURL=URL.createObjectURL(file);
+ $('audioPlayer').src=currentAudioURL;
+ $('audioPlayer').play().catch(()=>{});
+});
+
+// Fireworks celebration
+let animationId=null;
+function celebrate(){
+ $('celebration').style.display='flex';
+ const canvas=$('fireworks'),ctx=canvas.getContext('2d');
+ canvas.width=innerWidth;canvas.height=innerHeight;
+ let particles=[];
+ function burst(){
+  const x=Math.random()*canvas.width,y=Math.random()*canvas.height*.65;
+  for(let i=0;i<45;i++){
+   const a=Math.random()*Math.PI*2,s=1+Math.random()*4;
+   particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65});
+  }
+ }
+ let frames=0;
+ function frame(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if(frames%35===0)burst();
+  particles=particles.filter(p=>p.life>0);
+  particles.forEach(p=>{
+   p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;
+   ctx.globalAlpha=p.life/65;ctx.fillStyle='#'+['ff8fbd','ffe28a','b99aff','ffffff'][Math.floor(Math.random()*4)];
+   ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill();
+  });
+  ctx.globalAlpha=1;frames++;animationId=requestAnimationFrame(frame);
+ }
+ frame();
+}
+function closeCelebration(){
+ $('celebration').style.display='none';
+ if(animationId)cancelAnimationFrame(animationId);
+ $('fireworks').getContext('2d').clearRect(0,0,$('fireworks').width,$('fireworks').height);
+}
+window.addEventListener('resize',()=>{
+ if($('celebration').style.display==='flex'){
+  $('fireworks').width=innerWidth;$('fireworks').height=innerHeight;
+ }
+});
+</script>
+</body>
+</html>
